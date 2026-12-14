@@ -1,0 +1,48 @@
+# ModelSim / Questa
+sim/work/
+*.wlf
+*.vstf
+transcript
+
+# TD 构建输出；仅保留指定的归档位流
+*.al.bak
+*.rpt
+*.qor
+*.area
+*.timing
+*.ts
+*.tsm
+*.bid
+*.log
+vs130gs_Runs/
+db/
+incremental_vs130gs_Runs/
+output_files/
+*.bit
+!/firmware/isp_latest.bit
+!/firmware/mono75_verified.bit
+*.bin
+*.sdf
+*.vcd
+
+# Python
+__pycache__/
+*.pyc
+
+# 编辑器与操作系统
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# TD 控制台日志
+log/
+
+# 临时资料与日志
+tmp_*/
+tmp_*.txt
+
+# TD 工作区状态与锁文件
+.recent_user_depot.ini
+.lock.f
+*.logw

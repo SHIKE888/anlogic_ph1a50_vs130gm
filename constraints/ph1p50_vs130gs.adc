@@ -1,0 +1,57 @@
+# MLK-F9P-CA05（PH1P50SBG484）与 FEP-VID006-MIPI 子卡引脚约束。
+# 依据：开发板手册 V1.0、FEP 子卡手册及 VS-130GM 转接板连接表 V1.5。
+# BANK12、BANK14 为 3.3 V；相机所在 BANK13 的 ADJ 跳线必须设为 1.8 V。
+
+# 板载 50 MHz 单端时钟。
+set_pin_assignment { clk_50m } { LOCATION = H4;  IOSTANDARD = SSTL135; }
+
+# KEY2 上拉，按下时复位。
+set_pin_assignment { por_n }   { LOCATION = P14; IOSTANDARD = LVCMOS33; }
+
+# FEP B4/B5：I²C 时钟与双向数据。
+set_pin_assignment { cam_scl } { LOCATION = N22; IOSTANDARD = LVCMOS18; }
+set_pin_assignment { cam_sda } { LOCATION = M22; IOSTANDARD = LVCMOS18; }
+
+# FEP A4 → 转接板 37 脚，低电平运行。
+set_pin_assignment { cam_pdn_n } { LOCATION = M18; IOSTANDARD = LVCMOS18; }
+# FEP A5 → 转接板 33 脚 Trigger0。
+set_pin_assignment { cam_trig  } { LOCATION = L18; IOSTANDARD = LVCMOS18; }
+
+# R17 通过 Type-C 的 FT2232 B 通道发送串口状态。
+set_pin_assignment { uart_tx_pin } { LOCATION = R17; IOSTANDARD = LVCMOS33; }
+
+# FEP1A 的 B 排连接 MIPI-A；仅约束差分 P 端，TD 自动推导 N 端。
+#   MIPIA_FSCL      B4  -> N22  IO_L15P_13   (I2C, 单端)
+#   MIPIA_FSDA      B5  -> M22  IO_L15N_13
+#   MIPIA_FLANE0_P  B6  -> N20  IO_L18P_13
+#   MIPIA_FLANE0_N  B7  -> M20  IO_L18N_13
+#   MIPIA_FLANE1_P  B13 -> K21  IO_L9P_13
+#   MIPIA_FLANE1_N  B14 -> K22  IO_L9N_13
+#   MIPIA_FLANE2_P  B8  -> N18
+#   MIPIA_FLANE2_N  B9  -> N19
+#   MIPIA_FLANE3_P  B10 -> M21
+#   MIPIA_FLANE3_N  B11 -> L21
+#   MIPIA_CSI_FCLK_P B15 -> K18 IO_L13P_13
+#   MIPIA_CSI_FCLK_N B16 -> K19 IO_L13N_13
+# 四路数据均使用静态 INDEL=20，时钟不加延迟；与运行时 PHY 档位分开设置。
+set_pin_assignment { mipi_clk_p  } { LOCATION = K18; IOSTANDARD = LVDS18; PULLTYPE = NONE; }
+set_pin_assignment { mipi_d_p[0] } { LOCATION = N20; IOSTANDARD = LVDS18; PULLTYPE = NONE; INDEL = 20; }
+set_pin_assignment { mipi_d_p[1] } { LOCATION = K21; IOSTANDARD = LVDS18; PULLTYPE = NONE; INDEL = 20; }
+set_pin_assignment { mipi_d_p[2] } { LOCATION = N18; IOSTANDARD = LVDS18; PULLTYPE = NONE; INDEL = 20; }
+set_pin_assignment { mipi_d_p[3] } { LOCATION = M21; IOSTANDARD = LVDS18; PULLTYPE = NONE; INDEL = 20; }
+
+# KEY1 上拉，按下为低，顶层默认反相。
+set_pin_assignment { ext_trig_i } { LOCATION = R14; IOSTANDARD = LVCMOS33; }
+
+# HDMI 使用 3.3 V 差分对，FD0/1/2 分别为蓝、绿、红。
+set_pin_assignment { hdmi_p[0] } { LOCATION = B15; IOSTANDARD = LVDS33_E; }
+set_pin_assignment { hdmi_p[1] } { LOCATION = B21; IOSTANDARD = LVDS33_E; }
+set_pin_assignment { hdmi_p[2] } { LOCATION = C22; IOSTANDARD = LVDS33_E; }
+set_pin_assignment { hdmi_p[3] } { LOCATION = C18; IOSTANDARD = LVDS33_E; }
+
+# LED1～3 与 74HC595 共用 E21/D21/E22；LED4 低有效，KEY3 参与复位。
+set_pin_assignment { dp_sdi }    { LOCATION = E21; IOSTANDARD = LVCMOS33; }
+set_pin_assignment { dp_lchclk } { LOCATION = D21; IOSTANDARD = LVCMOS33; }
+set_pin_assignment { dp_sftclk } { LOCATION = E22; IOSTANDARD = LVCMOS33; }
+set_pin_assignment { led4 }      { LOCATION = D22; IOSTANDARD = LVCMOS33; }
+set_pin_assignment { key3 }      { LOCATION = N14; IOSTANDARD = LVCMOS33; }
