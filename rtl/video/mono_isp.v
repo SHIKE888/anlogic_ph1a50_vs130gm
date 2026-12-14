@@ -45,7 +45,8 @@ module mono_isp #(parameter integer H_TOTAL=1688)(
             if (rd==0) full<={full[0],1'b1};
         end
         line1[wr]<={timing,pix}; east<=line1[rd]; mid<=east;
-        line2[wr]<={mid[10],mid[7:0]}; north_q<=line2[rd]; north<=north_q;
+        // 第二级行缓存从 east 取数，抵消其额外的一拍，使上邻点与 mid 同列。
+        line2[wr]<={east[10],east[7:0]}; north_q<=line2[rd]; north<=north_q;
         west<={mid[10],mid[7:0]}; south<={timing[2],pix};
     end
     // 行缓存装满标志先于数据一拍；邻点无效时回退到中心像素。
