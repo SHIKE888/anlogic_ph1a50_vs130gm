@@ -28,7 +28,7 @@
 - I²C 默认 7 位地址 `0x30`，时钟 400 kHz。转接板第 37 脚为电源管理信号（低电平运行），第 33 脚为 Trigger0。默认 `TRIGGER_SLAVE=0`，传感器自由运行，无需外部触发。
 - HDMI 输出接显示器或 USB 视频采集卡。串口和 JTAG 共用一条 USB 线，本机串口为 `COM36`，115200、8N1。换电脑时请确认端口号。
 
-引脚以 [ADC 约束](constraints/ph1p50_vs130gs.adc) 为准，时序见 [SDC 约束](constraints/ph1p50_vs130gs.sdc)。厂商资料目录列在 `参考文件路径.txt`，仅供查阅。
+引脚以 [ADC 约束](constraints/ph1p50_vs130gs.adc) 为准，时序见 [SDC 约束](constraints/ph1p50_vs130gs.sdc)。
 
 ## 已验证的数据通路
 
